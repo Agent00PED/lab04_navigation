@@ -39,7 +39,7 @@ void main() {
       expect(find.textContaining('Lab L4'), findsOneWidget);
       expect(find.text('Read T4 notes'), findsOneWidget);
     },
-    skip: true, // TODO(Step 3): enable when Home shows the list
+    // Step 3 done: skip removed
   );
 
   testWidgets(
@@ -54,7 +54,7 @@ void main() {
       expect(find.text('Open'), findsNWidgets(2));
       expect(find.byType(ListTile), findsNWidgets(2));
     },
-    skip: true, // TODO(Step 7): enable when rows show the Open/Done status
+    // Step 7 done: skip removed
   );
 
   testWidgets(
@@ -70,7 +70,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(ListTile), findsOneWidget);
     },
-    skip: true, // TODO(Step 5): enable when + opens AddScreen
+    // Step 5 done: skip removed
   );
 
   testWidgets(
@@ -88,7 +88,7 @@ void main() {
       expect(find.byType(ListTile), findsOneWidget);
       expect(find.text('Read T4 notes'), findsOneWidget);
     },
-    skip: true, // TODO(Step 5): enable when + opens AddScreen
+    // Step 5 done: skip removed
   );
 
   testWidgets(
@@ -104,7 +104,7 @@ void main() {
       expect(find.text('Done'), findsOneWidget);
       expect(find.text('Open'), findsNothing);
     },
-    skip: true, // TODO(Step 7): enable when a row opens DetailScreen
+    // Step 7 done: skip removed
   );
 
   testWidgets(
@@ -120,7 +120,7 @@ void main() {
       expect(find.text('Open'), findsOneWidget);
       expect(find.text('Done'), findsNothing);
     },
-    skip: true, // TODO(Step 7): enable when a row opens DetailScreen
+    // Step 7 done: skip removed
   );
 
   testWidgets(
@@ -164,6 +164,6 @@ void main() {
         ['Detail: initState', 'App: paused', 'Detail: dispose'],
       );
     },
-    skip: true, // TODO(Step 8): enable when Detail logs its lifecycle
+    // Step 8 done: skip removed
   );
 }
