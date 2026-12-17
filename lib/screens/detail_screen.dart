@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/task.dart';
 
-/// S3: receives a Task through the constructor; "Mark done" pops true.
+/// S3: รับงานมาตอนสร้างหน้า · กด Mark done → ส่ง true กลับ
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key, required this.task});
 
@@ -12,23 +12,23 @@ class DetailScreen extends StatefulWidget {
 }
 
 class _DetailScreenState extends State<DetailScreen> {
-  // Fires when the whole app goes to the background (Home button).
+  // ดักตอนแอปถูกพับ (กดปุ่ม Home ของมือถือ)
   final _app = AppLifecycleListener(onPause: () => debugPrint('App: paused'));
 
   @override
   void initState() {
     super.initState();
-    debugPrint('Detail: initState'); // once, when Detail is pushed
+    debugPrint('Detail: initState'); // ครั้งเดียว ตอนเปิดหน้า
   }
 
   @override
   void dispose() {
     _app.dispose();
-    debugPrint('Detail: dispose'); // once, when Detail is popped
+    debugPrint('Detail: dispose'); // ครั้งเดียว ตอนปิดหน้า
     super.dispose();
   }
 
-  void _done() => Navigator.pop(context, true); // S3: pop(true)
+  void _done() => Navigator.pop(context, true); // S3: ปิดหน้า ส่ง true กลับ
 
   @override
   Widget build(BuildContext context) {

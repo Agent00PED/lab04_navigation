@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import '../models/task.dart';
 
-/// S2: type a title, press Enter, pop a new Task back to Home.
-/// It never touches Home's list: it only returns a result.
+/// S2: พิมพ์ชื่องาน → Enter → ส่งงานใหม่กลับ Home
+/// หน้านี้ไม่แก้ลิสต์เอง แค่ส่งงานกลับไป
 class AddScreen extends StatelessWidget {
   const AddScreen({super.key});
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    // The AppBar back arrow pops with no value (null).
+    // ปุ่มย้อนกลับ = ปิดหน้าโดยไม่ส่งอะไร (null)
     appBar: AppBar(title: const Text('Add · 67111427')),
     body: TextField(
       autofocus: true,
@@ -18,8 +18,8 @@ class AddScreen extends StatelessWidget {
       ),
       onSubmitted: (text) {
         final t = text.trim();
-        if (t.isEmpty) return; // stay here
-        Navigator.pop(context, Task(t)); // S2: pop(Task)
+        if (t.isEmpty) return; // ไม่ได้พิมพ์ → อยู่หน้าเดิม
+        Navigator.pop(context, Task(t)); // S2: ปิดหน้า ส่งงานใหม่กลับ
       },
     ),
   );

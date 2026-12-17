@@ -1,10 +1,10 @@
 // lib/models/task.dart
-// Plain Dart model: no Flutter import, no UI.
+// เก็บข้อมูลงานอย่างเดียว ไม่มีหน้าจอ
 class Task {
   Task(this.title, {this.done = false});
 
   final String title;
-  bool done; // not final: Home sets it to true when Detail pops true
+  bool done; // ไม่ใส่ final เพราะ Home ต้องเปลี่ยนเป็น true ได้
 
   String get status => done ? 'Done' : 'Open';
 }

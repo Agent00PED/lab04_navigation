@@ -3,7 +3,7 @@ import '../models/task.dart';
 import 'add_screen.dart';
 import 'detail_screen.dart';
 
-/// S1: the start screen and the hub of the navigation map.
+/// S1: หน้าแรก ทุกหน้าเปิดจากที่นี่และกลับมาที่นี่
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -12,10 +12,10 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // The list lives in State because it changes.
+  // เก็บลิสต์ไว้ใน State เพราะลิสต์เปลี่ยนได้
   final _tasks = [Task('Read T4 notes')];
 
-  // S2 arrow: push AddScreen, wait for pop(Task); back gives null (S4).
+  // S2: เปิดหน้า Add → รองานใหม่ · กดย้อนกลับได้ null
   Future<void> _openAdd() async {
     final task = await Navigator.push(
       context,
@@ -25,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _tasks.add(task));
   }
 
-  // S3 arrow: push DetailScreen(task: t), wait for pop(true); back gives null.
+  // S3: เปิด Detail พร้อมส่งงานไป → รอ true · กดย้อนกลับได้ null
   Future<void> _openDetail(Task t) async {
     final done = await Navigator.push(
       context,
